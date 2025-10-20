@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"
+  />
+  <title>WORDLE</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="dot"></div>
+    <div class="title">WORDLE</div>
+  </header>
+
+  <main class="container">
+    <div class="controls">
+      <label>Size</label>
+      <select id="sizeSel">
+        <option value="3">3</option>
+        <option value="4">4</option>
+        <option value="5" selected>5</option>
+        <option value="6">6</option>
+        <option value="7">7</option>
+      </select>
+      <label class="chk"><input id="extendedChk" type="checkbox" checked /> Extended</label>
+      <button id="customBtn" class="btn secondary">Custom Word…</button>
+    </div>
+
+    <div class="gamebar">
+      <button id="newBtn" class="btn primary">NEW GAME</button>
+      <button id="shareBtn" class="btn">Share</button>
+    </div>
+
+    <div id="board" class="board"></div>
+
+    <div id="keyboard" class="kb"></div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </main>
+
+  <!-- Custom word modal -->
+  <dialog id="customDlg" class="dlg">
+    <h3>Custom Word</h3>
+    <p>Enter a word (letters only). Its length must match the selected size.</p>
+    <input id="customWord" class="inp" maxlength="7" />
+    <div class="dlg-actions">
+      <button id="customCancel" class="btn">Cancel</button>
+      <button id="customApply" class="btn primary">Start</button>
+    </div>
+  </dialog>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
